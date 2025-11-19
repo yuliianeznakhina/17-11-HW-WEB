@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 02</title>
+</head>
+
+<body>
+    <form action="#">
+        <label for="title">title</label>
+        <input type="text" name="title" id="title" placeholder="">
+        <label for="body">body</label>
+        <input type="text" name="body" id="body">
+        <button type="submit">submit</button>
+    </form>
+    <script>
+        /*
+        Задание:
+        Напишите сценарий, который будет обновлять сущность post со свойствами
+        id: 1,
+        title: 'foo',
+        body: 'bar',
+        userId: 1,
+
+        Создайте форму с полем ввода для значения свойства title и полем ввода для значения свойства body
+
+        Значения для свойств title и body получите от пользователя
+        Значения id и userId должны остаться равными 1 и выводить их в форме не нужно.
+        При загрузке сценария заполните форму данными получеными при обработке GET запроса на https://jsonplaceholder.typicode.com/posts/1
+
+        адрес для отправки запроса
+        https://jsonplaceholder.typicode.com/posts/1
+
+        для обновления сущности воспользуйтесь PUT запросом https://jsonplaceholder.typicode.com/posts/1. Обработайте ответ
+        и выведите информацию о ошибке или об успешно завершенной операции.
+        */
+        let form = document.forms[0];
+        let url = "https://jsonplaceholder.typicode.com/posts/1";
+        let post = {
+            id: 1,
+            title: 'foo',
+            body: 'bar',
+            userId: 1,
+        }
+        fetch(url, {
+            method: "PUT",
+            body: JSON.stringify(post),
+        })
+            .then((response) => response.json())
+            .then((json) => console.log(json));
+        fetch(url, {
+            method: "GET"
+        })
+            .then((response) => response.json())
+            .then(json => {
+                form.title.placeholder = json.title;
+                form.body.placeholder = json.body;
+            });
+
+        form.addEventListener("submit", function () {
+            post = {
+            id: 1,
+            title: form.title.value,
+            body: form.body.value,
+            userId: 1,
+        }
+            fetch(url, {
+                method: "PUT",
+                body: JSON.stringify(post),
+            })
+                .then(response => {
+                    switch (response.status) {
+                        case 101:
+                            alert("Switching Protocol");
+                            break;
+                        case 200:
+                            alert("Ok");
+                            break;
+                        case 201:
+                            alert("Created");
+                            break;
+                        case 301:
+                            alert("Moved Permanently");
+                            break;
+                        case 302:
+                            alert("Found");
+                            break;
+                        case 400:
+                            alert("Bad Request");
+                            break;
+                        case 404:
+                            alert("Not Found");
+                            break;
+                        case 501:
+                            alert("Not Implemented");
+                            break;
+                        default:
+                            break;
+                    }
+                })
+                .then((response) => response.json())
+                .then((json) => console.log(json));
+        });
+
+    </script>
+</body>
+
+</html>

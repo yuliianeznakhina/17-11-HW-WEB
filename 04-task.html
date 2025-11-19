@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 04</title>
+</head>
+
+<body>
+    <table>
+        <tr>
+            <th>userId: </th>
+            <th>id: </th>
+            <th>title: </th>
+            <th>completed: </th>
+        </tr>
+    </table>
+    <script>
+        /*
+        Задание:
+        Напишите сценарий, который выполняет GET запрос по адресу https://jsonplaceholder.typicode.com/todos
+        И выводит содержимое ответа в виде таблицы.
+        */
+        let url = "https://jsonplaceholder.typicode.com/todos";
+        let table = document.querySelector("table");
+
+        fetch(url, {
+            method: "GET"
+        })
+            .then((response) => response.json())
+            .then(json => renderTable(json));
+
+
+        function renderTable(list) {
+            list.forEach(element => {
+                let tr = document.createElement("tr");
+                let userId = document.createElement("td");
+                userId.textContent = element.userId
+                let id = document.createElement("td");
+                id.textContent = element.id
+                let title = document.createElement("td");
+                title.textContent = element.title
+                let completed = document.createElement("td");
+                completed.textContent = element.completed
+                tr.append(userId);
+                tr.append(id);
+                tr.append(title);
+                tr.append(completed);
+                table.append(tr);
+            });
+        }
+    </script>
+</body>
+
+</html>
